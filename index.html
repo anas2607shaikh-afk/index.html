@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Surprise Link</title>
+  <style>
+    body{
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      display:flex; align-items:center; justify-content:center; min-height:100vh;
+      background: linear-gradient(135deg,#f8f3ff,#eef9ff);
+      margin:0; padding:20px;
+    }
+    .card{ background:white; padding:28px; border-radius:14px; box-shadow:0 8px 30px rgba(10,10,30,0.08); max-width:520px; width:100%; text-align:center; }
+    h1{ margin:0 0 12px; font-size:22px; }
+    p{ color:#333; line-height:1.5; }
+    .btn{ display:inline-block; margin:10px 8px; padding:10px 18px; border-radius:8px; cursor:pointer; border:0; font-weight:600; }
+    .btn-yes{ background:#4caf50; color:white; }
+    .btn-no{ background:#e0e0e0; color:#333; }
+    .hidden{ display:none; }
+    input[type="password"]{ padding:10px 12px; border-radius:8px; border:1px solid #ddd; width:70%; margin-top:10px; }
+    .note{ font-size:13px; color:#666; margin-top:12px; }
+  </style>
+</head>
+<body>
+  <div class="card" id="stage-1">
+    <h1>Are you interested?</h1>
+    <div>
+      <button class="btn btn-yes" id="yesBtn">Yes</button>
+      <button class="btn btn-no" id="noBtn">No</button>
+    </div>
+  </div>
+
+  <div class="card hidden" id="stage-2">
+    <h1>Message for you</h1>
+    <p id="customMessage">
+      Dosti ka matlab sirf saath rehna nahi hota,<br>
+      balki ek dusre ko samajhna aur samay ke har mod par ek sath chalna hota hai.<br><br>
+      Aaj sochta hoon ki agar tu na hota,<br>
+      to meri zindagi kitni adhuri hoti.<br>
+      10 saal ka safar humne saath tay kiya hai,<br>
+      aur har pal ek naya yaadgar ban gaya hai.
+    </p>
+    <p style="margin-top:14px; font-weight:600;">Surprise for you</p>
+    <div>
+      <input type="password" id="pw" placeholder="Enter password" />
+    </div>
+    <div style="margin-top:12px;">
+      <button class="btn btn-yes" id="checkBtn">Open Surprise</button>
+    </div>
+    <p class="note">Tip: Ask the sender for the password 😉</p>
+  </div>
+
+  <div class="card hidden" id="stage-3">
+    <h1>Surprise Unlocked 🎉</h1>
+    <p id="finalMessage">
+      Aur aaj, iss dosti ko ek nayi yaad se jodte hue,<br>
+      main tujhe ek naya gift dena chahta hoon —<br>
+      sirf ek car nahi, balki ek naya safar hum dono ke liye 🚗✨
+    </p>
+  </div>
+
+<script>
+  const PASSWORD = "friendship2025"; 
+
+  const yesBtn = document.getElementById('yesBtn');
+  const noBtn  = document.getElementById('noBtn');
+  const stage1 = document.getElementById('stage-1');
+  const stage2 = document.getElementById('stage-2');
+  const stage3 = document.getElementById('stage-3');
+  const checkBtn = document.getElementById('checkBtn');
+  const pwInput = document.getElementById('pw');
+
+  yesBtn.addEventListener('click', ()=> {
+    stage1.classList.add('hidden');
+    stage2.classList.remove('hidden');
+  });
+
+  noBtn.addEventListener('click', ()=> {
+    stage1.innerHTML = '<h1>Okay — maybe next time!</h1><p class="note">Thanks for opening the link.</p>';
+  });
+
+  checkBtn.addEventListener('click', ()=> {
+    const val = pwInput.value;
+    if(val === PASSWORD){
+      stage2.classList.add('hidden');
+      stage3.classList.remove('hidden');
+    } else {
+      alert('Wrong password — try again.');
+      pwInput.value = '';
+      pwInput.focus();
+    }
+  });
+
+  pwInput.addEventListener('keydown', (e)=>{
+    if(e.key === 'Enter') checkBtn.click();
+  });
+</script>
+</body>
+</html>
